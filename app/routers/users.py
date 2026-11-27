@@ -25,7 +25,7 @@ from app.schemas.user import (
     UserPublic, 
     UserCreate, 
     CaretakerCreate, 
-    CaretakerUpdate, 
+    CaretakerUpdate,  
     PropertyManagerCreate,
     PropertyManagerUpdate,
     PasswordChange, 
@@ -39,7 +39,7 @@ from app.services.auth_service import (
     get_current_active_user, 
     get_current_active_user as active_user  # Alias to keep API routes fully backward compatible
 )
-from app.services.cascade_delete import delete_landlord_cascade
+from app.services.archive_service import archive_user
 
 # Load secure token configuration helper logic
 import jwt
@@ -76,6 +76,9 @@ async def register_landlord(
     session: SessionDep
 ):
     user_data = user_input.model_dump()
+    # Enforce +254 phone format
+    if not user_data.get("tel", "").startswith("+254"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
     plain_password = user_data.pop("password")
     
     # role_id is intentionally forced here, not trusted from the client —
@@ -95,9 +98,6 @@ async def register_landlord(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="An account with this email already exists")
     session.refresh(user)
 
-    from app.services.subscription_service import SubscriptionService
-    SubscriptionService.create_account_with_trial(session, user)
-
     return user
 
 @router.post("/caretakers/create", response_model=UserPublic)
@@ -109,6 +109,9 @@ async def create_caretaker(
     caretaker = User(
         name=caretaker_input.name,
         email=caretaker_input.email,
+        # Enforce +254 format
+        if not caretaker_input.tel.startswith("+254"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
         tel=caretaker_input.tel,
         # BUGFIX: this was hardcoded to 3 (Tenant) even though ROLE_MAP swapped
         # Caretaker to id=2 a while back. Every "caretaker" created since then
@@ -182,13 +185,14 @@ async def edit_caretaker(
     return caretaker
 
 @router.delete("/caretakers/{caretaker_id}")
-async def delete_caretaker(
+async def archive_caretaker(
     caretaker: Annotated[User, Depends(get_owned_caretaker)],
     session: SessionDep,
 ):
-    session.delete(caretaker)
+    from app.services.archive_service import archive_user
+    archive_user(session, caretaker)
     session.commit()
-    return {"message": "Caretaker removed successfully"}
+    return {"message": "Caretaker archived successfully"}
 
 # --- Property Managers ---------------------------------------------------
 # A Property Manager is its own role (role_id=4). Unlike Caretakers, a
@@ -206,11 +210,10 @@ async def create_property_manager(
     current_landlord: Annotated[User, Depends(require_landlord)],
     session: SessionDep,
 ):
-    from app.services.subscription_service import SubscriptionService
-
-    SubscriptionService.require_property_management_plan(session, current_landlord)
-
-    pm = User(
+    # Enforce +254 format
+        if not pm_input.tel.startswith("+254"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
+        pm = User(
         name=pm_input.name,
         email=pm_input.email,
         tel=pm_input.tel,
@@ -279,17 +282,18 @@ async def edit_property_manager(
     return pm
 
 @router.delete("/property-managers/{pm_id}")
-async def delete_property_manager(
+async def archive_property_manager(
     pm: Annotated[User, Depends(get_owned_property_manager)],
     session: SessionDep,
 ):
+    from app.services.archive_service import archive_user
     from app.services.property_assignment_service import PropertyAssignmentService
 
-    # Revoke every assignment (from any landlord) before deleting the login itself.
+    # Revoke every assignment (from any landlord) before archiving the login itself.
     PropertyAssignmentService.revoke_all_for_user(session, pm.id)
-    session.delete(pm)
+    archive_user(session, pm)
     session.commit()
-    return {"message": "Property manager removed successfully"}
+    return {"message": "Property manager archived successfully"}
 
 @router.delete("/me")
 async def delete_my_account(
@@ -297,19 +301,10 @@ async def delete_my_account(
     session: SessionDep,
     response: Response,
 ):
-    if current_user.role_id == 1:
-        delete_landlord_cascade(session, current_user)
-    elif current_user.role_id == 3:
-        session.delete(current_user)
-    else:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Tenant accounts can't self-delete — ask your landlord to remove you.",
-        )
-
+    archive_user(session, current_user)
     session.commit()
     clear_auth_cookies(response)
-    return {"message": "Account and all associated records deleted successfully"}
+    return {"message": "Account archived successfully"}
 
 @router.patch("/change-password")
 async def change_user_password(

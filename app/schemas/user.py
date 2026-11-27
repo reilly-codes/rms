@@ -7,6 +7,7 @@ class UserBase(SQLModel):
     email: str = Field(unique=True, index=True)
     tel: str
     role_id: int = Field(foreign_key="role.id", default=2)
+    business_name: str | None = None
     
 class UserCreate(UserBase):
     password: str

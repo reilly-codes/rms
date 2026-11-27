@@ -13,5 +13,7 @@ class Tenant(TenantBase, table=True):
     created_at: datetime = Field(default_factory=datetime.now)
     wallet_balance: float = Field(default=0.0)
     user_id: UUID | None = Field(foreign_key="user.id", default=None, unique=True, index=True)
+    is_archived: bool = Field(default=False, index=True)
+    archived_at: datetime | None = Field(default=None, index=True)
 
     houses: List["TenantUnit"] = Relationship(back_populates="tenant")

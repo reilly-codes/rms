@@ -19,10 +19,7 @@ from app.routers import (
     maintenance_bills,
     broadcast,
     reconciliation,
-    subscriptions,
     property_assignments,
-    expenses,
-    mpesa,
 )
 from app.services.auth_service import get_current_active_user
 from app.models.user import User
@@ -44,10 +41,9 @@ api_router.include_router(transactions.router)
 api_router.include_router(reconciliation.router)
 api_router.include_router(maintenance_bills.router)
 api_router.include_router(broadcast.router)  
-api_router.include_router(subscriptions.router)
 api_router.include_router(property_assignments.router)
-api_router.include_router(expenses.router)
-api_router.include_router(mpesa.router)
+# expenses router removed per spec
+# mpesa STK push routes removed per spec
 
 # 2. Refactored global/cross-resource endpoints
 @api_router.get("/landlords/units/all", response_model=List[House], tags=["Properties"])

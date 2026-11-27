@@ -11,7 +11,8 @@ from app.models.tenant_unit import TenantUnit
 from app.models.user import User
 from app.schemas.tenant import TenantCreate, TenantBase
 from app.core.security import get_password_hash
-from app.services.cascade_delete import delete_tenant_full_cascade
+from app.services.archive_service import archive_tenant, archive_user
+from app.services import house_service
 
 class TenantService:
 
@@ -128,6 +129,7 @@ class TenantService:
 
     @staticmethod
     async def delete_tenant_account(session, tenant: Tenant) -> None:
+        """Archive tenant and linked login; cascade-archives houses, units, invoices."""
         # Reset occupied houses to VACANT
         units = session.exec(select(TenantUnit).where(TenantUnit.tenant_id == tenant.id)).all()
         for unit in units:
@@ -136,5 +138,9 @@ class TenantService:
                 house.status = "VACANT"
                 session.add(house)
 
-        delete_tenant_full_cascade(session, tenant)
+        if tenant.user_id:
+            user = session.get(User, tenant.user_id)
+            if user:
+                archive_user(session, user)
+        archive_tenant(session, tenant)
         session.commit()

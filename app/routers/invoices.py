@@ -36,6 +36,7 @@ async def get_all_invoices(
         .join(TenantUnit, Invoice.tenant_unit_id == TenantUnit.id)
         .join(House, House.id == TenantUnit.hse_id)
         .join(Property, Property.id == House.property_id)
+        .where(Invoice.is_archived == False)
     )
     
     # If a Landlord/Caretaker reads, scoped to their properties. Tenants only see their own.
@@ -100,17 +101,18 @@ async def edit_specific_rent_invoice(
 
 
 @router.delete("/rent/{invoice_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_rent_invoice(
+async def archive_rent_invoice(
     session: SessionDep,
     invoice_id: UUID,
     current_user: Annotated[User, Depends(require_management)]
 ):
-    """Delete a specific invoice."""
+    """Archive an invoice (tenant units, tenants, houses, houses->properties cascade-archives)."""
+    from app.services.archive_service import archive_invoice
     invoice = session.get(Invoice, invoice_id)
     if not invoice:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found")
     
-    session.delete(invoice)
+    archive_invoice(session, invoice)
     session.commit()
     return None
 

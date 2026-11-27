@@ -7,6 +7,7 @@ from app.models.house import House
 from app.models.tenant_unit import TenantUnit
 from app.models.user import User
 from app.schemas.house import HouseBase
+from app.services.archive_service import archive_house
 
 class HouseService:
 
@@ -64,12 +65,18 @@ class HouseService:
         return house
 
     @staticmethod
-    async def delete_unit(session, house_id: UUID) -> None:
+    async def archive_unit(session, house_id: UUID) -> None:
+        """Archive a house; cascade-archives its TenantUnits, Tenants, Invoices, payments."""
         house = session.get(House, house_id)
         if not house:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="House unit not found."
             )
-        session.delete(house)
+        archive_house(session, house)
         session.commit()
+
+    @staticmethod
+    async def delete_unit(session, house_id: UUID) -> None:
+        """Legacy delete endpoint now archives the house instead of hard delete."""
+        await HouseService.archive_unit(session, house_id)

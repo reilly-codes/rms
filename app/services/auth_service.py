@@ -85,7 +85,7 @@ async def get_current_user(request: Request, session: Session = Depends(get_sess
     token_data = TokenData(id=usr_id, role_id=usr_role)
     user = session.get(User, token_data.id)
 
-    if user is None:
+    if user is None or user.is_archived or (user.locked_until and user.locked_until > datetime.utcnow()):
         raise credentials_exception
     return user
 

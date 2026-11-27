@@ -34,7 +34,7 @@ async def get_all_units_in_property(
     Management sees all units. Tenants are strictly limited to their own active unit.
     """
     if current_user.role_id in [1, 2]:  # Landlord or Caretaker
-        return property.houses
+        return [h for h in property.houses if not getattr(h, "is_archived", False)]
 
     # Tenant scoping
     active_hse_id = await HouseService.get_tenant_active_house_id(session, current_user.id)

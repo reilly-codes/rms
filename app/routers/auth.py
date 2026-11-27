@@ -6,7 +6,9 @@ from app.core.database import get_session
 from app.core.security import (
     set_auth_cookies,
     set_access_cookie,
+    set_refresh_cookie,
     clear_auth_cookies,
+    create_refresh_token,
 )
 from app.services.auth_service import (
     AuthService,
@@ -49,7 +51,10 @@ async def refresh_access_token(
     session: Session = Depends(get_session)
 ):
     new_access_token, user = issue_access_token_from_refresh(request, session)
+    # Rotate refresh token as well
+    new_refresh_token = create_refresh_token(data={"sub": str(user.id), "role_id": user.role_id})
     set_access_cookie(response, new_access_token)
+    set_refresh_cookie(response, new_refresh_token)
     return user
 
 @router.post("/logout")

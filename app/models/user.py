@@ -11,8 +11,13 @@ if TYPE_CHECKING:
 class User(UserBase, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     hashed_password: str
-    disabled: bool = False
+    tel: str = Field(..., unique=True, index=True)
+    disabled: bool = False  # deprecated, use locked_until
+    failed_logins: int = Field(default=0, index=True)
+    locked_until: datetime | None = Field(default=None, index=True)
     created_at: datetime = Field(default_factory=datetime.now)
     landlord_id: UUID | None = Field(foreign_key="user.id", default=None, index=True)
+    is_archived: bool = Field(default=False, index=True)
+    archived_at: datetime | None = Field(default=None, index=True)
 
     properties: List["Property"] = Relationship(back_populates="landlord")

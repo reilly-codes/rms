@@ -1,0 +1,16 @@
+// Cypher skeleton for Neo4j import (node/edge CSV not yet populated; superset of what’s in graph.json)
+// Save CSV rows from:
+//   cat graph.json | jq -r '.nodes[] | [.id, .label, .type, .community] | @csv' > nodes.csv
+//   cat graph.json | jq -r '.edges[] | [.source, .target, "relationship"] | @csv' > edges.csv
+
+// Then run in Neo4j Browser:
+// LOAD CSV WITH HEADERS FROM 'file:///nodes.csv' AS row
+// CREATE (n:File {id: row[0], label: row[1], type: row[2], community: row[3]});
+// 
+// LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+// MATCH (a {id: row[0]}),(b {id: row[1]})
+// CREATE (a)-[:IMPORTS_OR_CALLS]->(b);
+
+// Post-ingest query for analytics:
+// MATCH (a:File)-[:IMPORTS_OR_CALLS*1..2]->(b:File)
+// RETURN a.label, b.label, count(*) AS hops;

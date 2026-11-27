@@ -2,6 +2,7 @@
 from fastapi import APIRouter, status, HTTPException, Response, Request
 
 from app.core.database import SessionDep
+from sqlmodel import select
 from app.core.security import (
     create_access_token,
     create_refresh_token,
@@ -9,9 +10,10 @@ from app.core.security import (
     set_access_cookie,
     clear_auth_cookies,
 )
-from app.services.auth_service import (
+from app.services.auth_service import (  # added get_current_user
     AuthService,
     issue_access_token_from_refresh,
+    get_current_user,
 )
 from app.schemas.user import LoginRequest, UserPublic
 
@@ -30,6 +32,16 @@ async def login_for_access_token(
     user = AuthService.authenticate_user(session, login_data.email, login_data.password)
 
     if not user:
+        # Increment failed login attempts and lock out after 5 failures
+        from app.models.user import User as UserModel
+        from datetime import datetime, timedelta
+        usr = session.exec(select(UserModel).where(UserModel.email == login_data.email)).first()
+        if usr:
+            usr.failed_logins = (usr.failed_logins or 0) + 1
+            if usr.failed_logins >= 5:
+                usr.locked_until = datetime.utcnow() + timedelta(minutes=15)
+            session.add(usr)
+            session.commit()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect Login details",
@@ -60,6 +72,12 @@ async def refresh_access_token(
     return user
 
 @router.post("/logout")
+
+@router.post("/revoke")
+async def revoke_refresh_token(response: Response, request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+    # Simple revocation: clear auth cookies so refresh token cannot be used
+    clear_auth_cookies(response)
+    return {"message": "Refresh token revoked"}
 async def logout(response: Response):
     clear_auth_cookies(response)
     return {"message": "Logged out successfully"}

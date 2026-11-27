@@ -9,8 +9,8 @@ class Settings:
     ALGORITHM: str = "HS256"
     
     # Expirations (in minutes)
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 12   # 12 hours
-    REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15   # 15 minutes
+    REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
     # Cookie Configurations
     ACCESS_COOKIE_NAME: str = "access_token"
@@ -30,14 +30,5 @@ class Settings:
     MPESA_PASSKEY: str = os.getenv("MPESA_PASSKEY", "")
     # Base public URL Safaricom can reach, e.g. https://api.rms.oduorys.co.ke
     MPESA_CALLBACK_BASE_URL: str = os.getenv("MPESA_CALLBACK_BASE_URL", "")
-
-    # Subscription billing (mirrors the pattern already proven on ONA24:
-    # billing day fixed at onboarding, grace period only on first onboarding,
-    # renewals get no grace period)
-    SUBSCRIPTION_TRIAL_DAYS: int = int(os.getenv("SUBSCRIPTION_TRIAL_DAYS", 30))
-    SUBSCRIPTION_PERIOD_DAYS: int = int(os.getenv("SUBSCRIPTION_PERIOD_DAYS", 30))
-    SUBSCRIPTION_ONBOARDING_GRACE_DAYS: int = int(os.getenv("SUBSCRIPTION_ONBOARDING_GRACE_DAYS", 7))
-    SUBSCRIPTION_SUSPEND_AFTER_DAYS: int = int(os.getenv("SUBSCRIPTION_SUSPEND_AFTER_DAYS", 60))  # ~2 months unpaid
-    SUBSCRIPTION_DELETE_AFTER_SUSPENDED_DAYS: int = int(os.getenv("SUBSCRIPTION_DELETE_AFTER_SUSPENDED_DAYS", 30))
 
 settings = Settings()

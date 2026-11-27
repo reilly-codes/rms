@@ -1,0 +1,11 @@
+# Spec 08: maintenance
+- Anyone can raise a request, including tenants.
+- Fields: title, description, unit (optional), priority (high, medium, low). Status is set by the system.
+- Belongs to a property; may be tied to one unit.
+- States: open, assigned, in progress, resolved, closed.
+- Time stamps: created, updated, assigned, started, resolved, closed. Each is set by the system when the state changes.
+- Costs are itemised: each item or tool used + its amount. The request total is the sum of its items.
+- Landlord pays by default. A cost is charged to a tenant only after agreement with the tenant; landlord, CT or PM sets it. It becomes a maintenance line on the tenant's next invoice.
+- Money the landlord pays for repairs is tracked here. This replaces the old expenses module.
+- Tenants see only requests related to them.
+- No photos, no vendor tracking.

@@ -18,6 +18,7 @@ from app.schemas.tenant import TenantBase, TenantCreate, TenantPrint
 
 from app.routers.properties import get_individual_property
 from app.services.tenant_service import TenantService
+from app.services.archive_service import archive_tenant, archive_user
 
 router = APIRouter(
     prefix="/tenants",
@@ -55,6 +56,7 @@ async def get_all_tenants(
         .join(House, House.id == TenantUnit.hse_id)
         .join(Property, Property.id == House.property_id)
         .where(Property.landlord_id == current_user.id)
+        .where(Tenant.is_archived == False)
     )
     
     if property_id:
@@ -121,6 +123,7 @@ async def get_single_tenant(
         .join(House, House.id == TenantUnit.hse_id)
         .join(Property, Property.id == House.property_id)
         .where(Property.landlord_id == current_user.id)
+        .where(Tenant.is_archived == False)
         .where(Tenant.id == tenant_id)
     )
     tenant = session.exec(statement).first()
@@ -141,10 +144,23 @@ async def edit_tenant_details(
 
 
 @router.delete("/{tenant_id}", status_code=status.HTTP_200_OK)
-async def delete_tenant(
+async def archive_tenant_endpoint(
     session: SessionDep,
     tenant: Annotated[Tenant, Depends(get_single_tenant)],  # Enforces landlord ownership checks
 ):
-    """Completely cascade delete a tenant profile, resetting their assigned housing units back to vacant."""
-    await TenantService.delete_tenant_account(session, tenant)
-    return {"message": "Tenant and all associated records deleted successfully"}
+    """Archive a tenant and their linked login; cascade-archives houses, units, invoices."""
+    # Reset occupied houses to VACANT
+    units = session.exec(select(TenantUnit).where(TenantUnit.tenant_id == tenant.id)).all()
+    for unit in units:
+        house = session.get(House, unit.hse_id)
+        if house:
+            house.status = "VACANT"
+            session.add(house)
+
+    if tenant.user_id:
+        user = session.get(User, tenant.user_id)
+        if user:
+            archive_user(session, user)
+    archive_tenant(session, tenant)
+    session.commit()
+    return {"message": "Tenant archived successfully"}

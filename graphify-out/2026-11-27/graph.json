@@ -1,0 +1,103 @@
+{
+  "nodes": [
+    {
+      "id": "rms_backend/alembic.ini",
+      "type": "file",
+      "label": "alembic.ini",
+      "community": "build",
+      "file": "alembic.ini"
+    },
+    {
+      "id": "rms_backend/alembic/env.py",
+      "type": "file",
+      "label": "env.py",
+      "community": "db",
+      "file": "alembic/env.py"
+    },
+    {
+      "id": "rms_backend/alembic/script.py.mako",
+      "type": "file",
+      "label": "script.py.mako",
+      "community": "db",
+      "file": "alembic/script.py.mako"
+    },
+    {
+      "id": "rms_backend/Dockerfile",
+      "type": "file",
+      "label": "Dockerfile",
+      "community": "infra",
+      "file": "Dockerfile"
+    },
+    {
+      "id": "rms_backend/.dockerignore",
+      "type": "file",
+      "label": ".dockerignore",
+      "community": "infra",
+      "file": ".dockerignore"
+    },
+    {
+      "id": "rms_backend/.env.example",
+      "type": "file",
+      "label": ".env.example",
+      "community": "config",
+      "file": ".env.example"
+    },
+    {
+      "id": "rms_backend/.github/workflows/test.yml",
+      "type": "file",
+      "label": "test.yml",
+      "community": "ci",
+      "file": ".github/workflows/test.yml"
+    },
+    {
+      "id": "rms_backend/.github/workflows/lint.yml",
+      "type": "file",
+      "label": "lint.yml",
+      "community": "ci",
+      "file": ".github/workflows/lint.yml"
+    },
+    {
+      "id": "rms_backend/.pre-commit-config.yaml",
+      "type": "file",
+      "label": ".pre-commit-config.yaml",
+      "community": "config",
+      "file": ".pre-commit-config.yaml"
+    },
+    {
+      "id": "rms_backend/AGENTS.md",
+      "type": "doc",
+      "label": "AGENTS.md",
+      "community": "docs",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "rms_backend/graphify-out/graph.json",
+      "type": "graph_file",
+      "label": "existing graph.json",
+      "community": "graph",
+      "file": "graphify-out/graph.json"
+    },
+    {
+      "id": "rms_backend/requirements.txt",
+      "type": "file",
+      "label": "requirements.txt",
+      "community": "infra",
+      "file": "requirements.txt"
+    },
+    {
+      "id": "rms_backend/pyproject.toml",
+      "type": "file",
+      "label": "pyproject.toml",
+      "community": "infra",
+      "file": "pyproject.toml"
+    },
+    {
+      "id": "rms_backend/README.md",
+      "type": "doc",
+      "label": "README.md",
+      "community": "docs",
+      "file": "README.md"
+    }
+  ],
+  "edges": []
+}
