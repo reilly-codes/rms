@@ -20,6 +20,7 @@ from app.routers import (
     broadcast,
     reconciliation,
     property_assignments,
+    property_settings,
 )
 from app.services.auth_service import get_current_active_user
 from app.models.user import User
@@ -42,6 +43,7 @@ api_router.include_router(reconciliation.router)
 api_router.include_router(maintenance_bills.router)
 api_router.include_router(broadcast.router)  
 api_router.include_router(property_assignments.router)
+api_router.include_router(property_settings.router)
 # expenses router removed per spec
 # mpesa STK push routes removed per spec
 

@@ -83,7 +83,7 @@ async def get_current_user(request: Request, session: Session = Depends(get_sess
         raise credentials_exception
         
     token_data = TokenData(id=usr_id, role_id=usr_role)
-    user = session.get(User, token_data.id)
+    user = session.get(User, str(token_data.id))
 
     if user is None or user.is_archived or (user.locked_until and user.locked_until > datetime.utcnow()):
         raise credentials_exception
@@ -104,7 +104,7 @@ def issue_access_token_from_refresh(request: Request, session: Session) -> tuple
     if usr_id is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
 
-    user = session.get(User, UUID(usr_id))
+    user = session.get(User, usr_id)
     if user is None or getattr(user, "disabled", False):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User no longer valid")
 

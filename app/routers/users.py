@@ -106,12 +106,12 @@ async def create_caretaker(
     current_landlord: Annotated[User, Depends(require_landlord)],
     session: SessionDep,
 ):
+    # Enforce +254 format
+    if not caretaker_input.tel.startswith("+254"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
     caretaker = User(
         name=caretaker_input.name,
         email=caretaker_input.email,
-        # Enforce +254 format
-        if not caretaker_input.tel.startswith("+254"):
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
         tel=caretaker_input.tel,
         # BUGFIX: this was hardcoded to 3 (Tenant) even though ROLE_MAP swapped
         # Caretaker to id=2 a while back. Every "caretaker" created since then
@@ -211,9 +211,9 @@ async def create_property_manager(
     session: SessionDep,
 ):
     # Enforce +254 format
-        if not pm_input.tel.startswith("+254"):
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
-        pm = User(
+    if not pm_input.tel.startswith("+254"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Phone number must start with +254")
+    pm = User(
         name=pm_input.name,
         email=pm_input.email,
         tel=pm_input.tel,

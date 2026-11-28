@@ -9,6 +9,8 @@ from jwt.exceptions import InvalidTokenError
 from app.core.config import settings
 
 password_hash = PasswordHash.recommended()
+# Compatibility alias for older code expecting `pwd_context`
+pwd_context = password_hash
 
 def verify_password(plain_txt_password: str, hashed_password: str) -> bool:
     return password_hash.verify(plain_txt_password, hashed_password)
@@ -27,11 +29,15 @@ def _create_token(data: dict, expires_delta: timedelta, token_type: str) -> str:
     encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.ALGORITHM)
     return encoded_jwt
 
-def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
+def create_access_token(data: dict | str, expires_delta: timedelta | None = None) -> str:
+    if isinstance(data, str):
+        data = {"sub": data}
     expires = expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     return _create_token(data, expires, "access")
 
-def create_refresh_token(data: dict, expires_delta: timedelta | None = None) -> str:
+def create_refresh_token(data: dict | str, expires_delta: timedelta | None = None) -> str:
+    if isinstance(data, str):
+        data = {"sub": data}
     expires = expires_delta or timedelta(minutes=settings.REFRESH_TOKEN_EXPIRE_MINUTES)
     return _create_token(data, expires, "refresh")
 

@@ -13,6 +13,7 @@ from app.services.auth_service import get_current_active_user
 from app.models.property import Property
 from app.models.user import User
 from app.schemas.property import PropertyBase
+from app.models.property_settings import PropertySettings
 
 router = APIRouter(
     prefix="/properties",
@@ -20,6 +21,7 @@ router = APIRouter(
     dependencies=[Depends(get_current_active_user)]
 )
 
+@router.get("/", response_model=List[Property])
 @router.get("/all", response_model=List[Property])
 async def get_properties_by_landlord(
     session: SessionDep,

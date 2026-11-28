@@ -19,6 +19,13 @@ def test_list_properties_200(client, session):
     session.add(prop)
     session.commit()
 
+    # Authenticate landlord
+    login_resp = client.post(
+        "/token/",
+        data={"username": user.email, "password": "secret"},
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert login_resp.status_code == 200
     response = client.get("/properties/")
     assert response.status_code == 200
     data = response.json()

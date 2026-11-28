@@ -150,9 +150,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "app/api.py": {
-    "mtime": 1795790638.3565724,
-    "seen": 1795791153.068618,
-    "ast_hash": "59ad9f131a9334ccb975ecd47f5cbb18",
+    "mtime": 1795823463.12548,
+    "seen": 1795824590.5598326,
+    "ast_hash": "5acc317dd7f972401ce70bc1e1d51d1a",
     "semantic_hash": ""
   },
   "app/core/__init__.py": {
@@ -186,10 +186,10 @@
     "semantic_hash": "1b4620377fd7cb795d6539b422091564"
   },
   "app/core/security.py": {
-    "mtime": 1791345810.3745744,
-    "seen": 1795705286.6864295,
-    "ast_hash": "c5db69c6ef695c7c6fc2488c55d5143a",
-    "semantic_hash": "c5db69c6ef695c7c6fc2488c55d5143a"
+    "mtime": 1795823570.4033012,
+    "seen": 1795824590.559841,
+    "ast_hash": "4886d0880d7ed48981f01c6f8f98e858",
+    "semantic_hash": ""
   },
   "app/main.py": {
     "mtime": 1791345810.3745744,
@@ -204,9 +204,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "app/models/house.py": {
-    "mtime": 1795785947.6043844,
-    "seen": 1795786076.3443418,
-    "ast_hash": "bf37b8e4c68ee6f4c661d31543f0e05e",
+    "mtime": 1795820917.3753483,
+    "seen": 1795822789.6765733,
+    "ast_hash": "ebb9092febfbdcedde357378563798bd",
     "semantic_hash": ""
   },
   "app/models/invoice.py": {
@@ -228,9 +228,9 @@
     "semantic_hash": "68a857a607aff5e459ac73d3eae3c751"
   },
   "app/models/property.py": {
-    "mtime": 1795785924.379007,
-    "seen": 1795786076.3443506,
-    "ast_hash": "94eed2417552cb48f8663d88e6a4ff78",
+    "mtime": 1795824101.9811635,
+    "seen": 1795824590.5598521,
+    "ast_hash": "1c09cdb8ba8e200041758e1c5283ace9",
     "semantic_hash": ""
   },
   "app/models/property_assignment.py": {
@@ -246,9 +246,9 @@
     "semantic_hash": "c45749050d52072fb761978d43675be4"
   },
   "app/models/tenant.py": {
-    "mtime": 1795785966.2996705,
-    "seen": 1795786076.3443563,
-    "ast_hash": "09eec4cf06051c2e204415ec8f39714e",
+    "mtime": 1795820933.0170662,
+    "seen": 1795822789.676583,
+    "ast_hash": "806078c101863c7c23270f4dfbd9c497",
     "semantic_hash": ""
   },
   "app/models/tenant_unit.py": {
@@ -264,9 +264,9 @@
     "semantic_hash": "17394de553754ccd3424f9b07099e3d5"
   },
   "app/models/user.py": {
-    "mtime": 1795789410.7188523,
-    "seen": 1795791153.0686588,
-    "ast_hash": "ab33a135e8045bbaf64ecad676aac17e",
+    "mtime": 1795824092.5809796,
+    "seen": 1795824590.559863,
+    "ast_hash": "70cee8f7a63ca81456f27b6ee5bb8ff2",
     "semantic_hash": ""
   },
   "app/models/utility.py": {
@@ -318,10 +318,10 @@
     "semantic_hash": "90cfe08de70377844236de952fe42160"
   },
   "app/routers/properties.py": {
-    "mtime": 1791345810.3753695,
-    "seen": 1795705286.6865146,
-    "ast_hash": "a174b41d2a2ff634b998e4fc445119bc",
-    "semantic_hash": "a174b41d2a2ff634b998e4fc445119bc"
+    "mtime": 1795824331.7258952,
+    "seen": 1795824590.559873,
+    "ast_hash": "3b84bac49aebe2451e5fcb2ac25e0b01",
+    "semantic_hash": ""
   },
   "app/routers/property_assignments.py": {
     "mtime": 1791345810.3753695,
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "app/routers/tokens.py": {
-    "mtime": 1795791043.8991969,
-    "seen": 1795791153.0686877,
-    "ast_hash": "adcdbb42de6feb8212cf9b994c924321",
+    "mtime": 1795823408.915069,
+    "seen": 1795824590.5598795,
+    "ast_hash": "557fbd95edce36208f5d77b2a6745d59",
     "semantic_hash": ""
   },
   "app/routers/transactions.py": {
@@ -354,9 +354,9 @@
     "semantic_hash": "8ef2ff7be870fadeccb12f1abb003b7a"
   },
   "app/routers/users.py": {
-    "mtime": 1795791004.0337641,
-    "seen": 1795791153.0686922,
-    "ast_hash": "678896a29b892a02266c4523f3e2c752",
+    "mtime": 1795820557.7076223,
+    "seen": 1795822789.6766052,
+    "ast_hash": "f701ac42aa19120cc3c13f7a531cbf5c",
     "semantic_hash": ""
   },
   "app/schemas/broadcast.py": {
@@ -366,10 +366,10 @@
     "semantic_hash": "7a79125a01e53a8ffa87b1389838563c"
   },
   "app/schemas/house.py": {
-    "mtime": 1774933572.25203,
-    "seen": 1795705286.6865392,
-    "ast_hash": "ce0832d2e44c1bee4cfba75751271fb8",
-    "semantic_hash": "ce0832d2e44c1bee4cfba75751271fb8"
+    "mtime": 1795792021.0143168,
+    "seen": 1795822789.6766074,
+    "ast_hash": "3287993394f55b4721ab0cfc238ed4c4",
+    "semantic_hash": ""
   },
   "app/schemas/invoice.py": {
     "mtime": 1774400392.7947338,
@@ -450,9 +450,9 @@
     "semantic_hash": "2d06129b0099a6c4e3dd1913a2537681"
   },
   "app/services/auth_service.py": {
-    "mtime": 1795791056.8330147,
-    "seen": 1795791153.0687294,
-    "ast_hash": "870baff2e8510004605dbccbb2d26f68",
+    "mtime": 1795823428.2133229,
+    "seen": 1795824590.5599134,
+    "ast_hash": "edc7ec96304d146de775873d51e6377d",
     "semantic_hash": ""
   },
   "app/services/house_service.py": {
@@ -510,9 +510,9 @@
     "semantic_hash": "f16f8f615d0d9862521c65d0d11552a4"
   },
   "tests/conftest.py": {
-    "mtime": 1795706408.7824252,
-    "seen": 1795786076.3444679,
-    "ast_hash": "a61e0b769b2ef338805be82d76f093d8",
+    "mtime": 1795824120.3925152,
+    "seen": 1795824590.5599287,
+    "ast_hash": "165b50aea4b11e39d76c487b64c1f12e",
     "semantic_hash": ""
   },
   "tests/test_smoke.py": {
@@ -581,16 +581,10 @@
     "ast_hash": "057bfae3f758d46097b82867982d40fc",
     "semantic_hash": ""
   },
-  "tests/routers/test_auth.py": {
-    "mtime": 1795785486.4846983,
-    "seen": 1795786076.34447,
-    "ast_hash": "fe039186d724ea5eab5565d6b0d7883e",
-    "semantic_hash": ""
-  },
   "tests/routers/test_properties.py": {
-    "mtime": 1795785492.1536336,
-    "seen": 1795786076.3444722,
-    "ast_hash": "81a606fbd57b4b8cb6890dd244104e35",
+    "mtime": 1795822207.5256295,
+    "seen": 1795822789.6766446,
+    "ast_hash": "e9c38aec02c387bde7b58104f420c688",
     "semantic_hash": ""
   },
   "tests/routers/test_tenants.py": {
@@ -774,9 +768,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795790252.6237311,
-    "seen": 1795791153.068844,
-    "ast_hash": "ddd0356bae3d816b4b3558a1a06e2a40",
+    "mtime": 1795821369.2944908,
+    "seen": 1795822789.6766956,
+    "ast_hash": "a8928239f110761751b40d43bc41f17f",
     "semantic_hash": ""
   },
   "README-agentkit.md": {
@@ -900,9 +894,9 @@
     "semantic_hash": ""
   },
   "docs/tasks.md": {
-    "mtime": 1795050710.0,
-    "seen": 1795786076.3445902,
-    "ast_hash": "38a7f0981aa55c085dd5f74d55e11bcb",
+    "mtime": 1795824587.2557862,
+    "seen": 1795824590.5600033,
+    "ast_hash": "c3c865a44e18b184e8f9abae67b3a7c8",
     "semantic_hash": ""
   },
   "prompts.md": {
@@ -936,9 +930,87 @@
     "semantic_hash": ""
   },
   ".agent/session.md": {
-    "mtime": 1795790674.2449412,
-    "seen": 1795791153.068813,
-    "ast_hash": "d678b42f75d8c10873d356855ac0ba15",
+    "mtime": 1795824583.2367482,
+    "seen": 1795824590.559962,
+    "ast_hash": "b3524a5f539279cd4e6e4a14fbf5646c",
+    "semantic_hash": ""
+  },
+  "alembic/versions/8e2c4f88a12_house_number_to_name_and_unique_constraint.py": {
+    "mtime": 1795807174.4359827,
+    "seen": 1795822789.6765406,
+    "ast_hash": "e49714d194f7ee3cd35e5597760f92d0",
+    "semantic_hash": ""
+  },
+  "app/models/tenancy.py": {
+    "mtime": 1795820715.317192,
+    "seen": 1795822789.6765819,
+    "ast_hash": "c38c5906eff17e489e698d1d8f8c2e26",
+    "semantic_hash": ""
+  },
+  "app/schemas/tenancy.py": {
+    "mtime": 1795820709.7273054,
+    "seen": 1795822789.6766148,
+    "ast_hash": "ee55fbbda42d2b6acd15764e7561e1e0",
+    "semantic_hash": ""
+  },
+  "freezegun.py": {
+    "mtime": 1795820733.1528332,
+    "seen": 1795822789.6766403,
+    "ast_hash": "6bb00c4c30010de796a6e193491d12d5",
+    "semantic_hash": ""
+  },
+  "run_migrate.py": {
+    "mtime": 1795792106.1620166,
+    "seen": 1795822789.6766417,
+    "ast_hash": "0f4af1e0acbdba15b641a34381b725b4",
+    "semantic_hash": ""
+  },
+  "tools/ctx.sh": {
+    "mtime": 1795807970.6375449,
+    "seen": 1795822789.6766565,
+    "ast_hash": "edf613570ec7f5cd0b3221c77cbd88a0",
+    "semantic_hash": ""
+  },
+  ".agent/session_T11_in_progress.md": {
+    "mtime": 1795792089.0496542,
+    "seen": 1795822789.6766791,
+    "ast_hash": "cb20f6bd5f9f4baf8e562c657a927421",
+    "semantic_hash": ""
+  },
+  "app/models/password_token.py": {
+    "mtime": 1795823578.1816804,
+    "seen": 1795824590.5598493,
+    "ast_hash": "2efb2c1012a084b66c6c49002fbdbd31",
+    "semantic_hash": ""
+  },
+  "app/models/property_settings.py": {
+    "mtime": 1795823438.500973,
+    "seen": 1795824590.5598543,
+    "ast_hash": "c4b423853c9bf9b54ff7578a38be367b",
+    "semantic_hash": ""
+  },
+  "app/models/refresh_token.py": {
+    "mtime": 1795823581.90286,
+    "seen": 1795824590.5598557,
+    "ast_hash": "71fed4919862fcf41526e0d1f7aceea7",
+    "semantic_hash": ""
+  },
+  "app/routers/property_settings.py": {
+    "mtime": 1795823453.8949232,
+    "seen": 1795824590.5598752,
+    "ast_hash": "614f21932cc04be0e9625fe007af5b39",
+    "semantic_hash": ""
+  },
+  "app/schemas/auth.py": {
+    "mtime": 1795823584.4179807,
+    "seen": 1795824590.5598826,
+    "ast_hash": "f53957518f09c28d7557583764215f7b",
+    "semantic_hash": ""
+  },
+  "app/schemas/property_settings.py": {
+    "mtime": 1795823444.9573748,
+    "seen": 1795824590.5598927,
+    "ast_hash": "b0aa3036cb0be181209ad32a844c005c",
     "semantic_hash": ""
   }
 }

@@ -11,7 +11,7 @@ class HouseStatus(str, Enum):
     MAINTENANCE = "MAINTENANCE"
 
 class HouseBase(SQLModel):
-    number: str = Field(index=True)
+    name: str = Field(index=True, unique=True)  # unique per-property enforced at DB: property_id, name
     rent: float
     deposit: float
     description: str

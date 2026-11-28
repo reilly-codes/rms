@@ -6,6 +6,7 @@ from typing import List, TYPE_CHECKING
 from app.schemas.tenant import TenantBase
 if TYPE_CHECKING:
     from app.models.tenant_unit import TenantUnit
+    from app.models.tenancy import Tenancy
 
 
 class Tenant(TenantBase, table=True):
@@ -17,3 +18,4 @@ class Tenant(TenantBase, table=True):
     archived_at: datetime | None = Field(default=None, index=True)
 
     houses: List["TenantUnit"] = Relationship(back_populates="tenant")
+    tenancies: List["Tenancy"] = Relationship(back_populates="tenant")

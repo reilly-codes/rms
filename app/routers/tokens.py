@@ -1,5 +1,6 @@
 # app/routers/tokens.py
-from fastapi import APIRouter, status, HTTPException, Response, Request
+from fastapi import APIRouter, status, HTTPException, Response, Request, Depends, Form
+from typing import Annotated
 
 from app.core.database import SessionDep
 from sqlmodel import select
@@ -24,18 +25,19 @@ router = APIRouter(
 
 @router.post("/", response_model=UserPublic)
 async def login_for_access_token(
-    login_data: LoginRequest,
     session: SessionDep,
     response: Response,
+    username: str = Form(...),
+    password: str = Form(...),
 ):
     # Authenticate user credentials using the new AuthService
-    user = AuthService.authenticate_user(session, login_data.email, login_data.password)
+    user = AuthService.authenticate_user(session, username, password)
 
     if not user:
         # Increment failed login attempts and lock out after 5 failures
         from app.models.user import User as UserModel
         from datetime import datetime, timedelta
-        usr = session.exec(select(UserModel).where(UserModel.email == login_data.email)).first()
+        usr = session.exec(select(UserModel).where(UserModel.email == username)).first()
         if usr:
             usr.failed_logins = (usr.failed_logins or 0) + 1
             if usr.failed_logins >= 5:
@@ -71,13 +73,15 @@ async def refresh_access_token(
 
     return user
 
-@router.post("/logout")
+from app.models.user import User as UserModel
 
-@router.post("/revoke")
-async def revoke_refresh_token(response: Response, request: Request, current_user: Annotated[User, Depends(get_current_user)]):
-    # Simple revocation: clear auth cookies so refresh token cannot be used
-    clear_auth_cookies(response)
-    return {"message": "Refresh token revoked"}
+@router.post("/logout")
 async def logout(response: Response):
     clear_auth_cookies(response)
     return {"message": "Logged out successfully"}
+
+@router.post("/revoke")
+async def revoke_refresh_token(response: Response, request: Request, current_user: Annotated[UserModel, Depends(get_current_user)]):
+    # Simple revocation: clear auth cookies so refresh token cannot be used
+    clear_auth_cookies(response)
+    return {"message": "Refresh token revoked"}
